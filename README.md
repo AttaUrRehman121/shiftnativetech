@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ShiftNativeTech
+
+A modern, CRO-optimized lead-generation website and blog for ShiftNativeTech software agency.
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Styling**: Tailwind CSS + DaisyUI
+- **Content**: MDX
+- **Animations**: Framer Motion
+- **Auth**: NextAuth.js v5
+- **Database**: Prisma + SQLite
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Set up the database
+
+```bash
+npx prisma migrate dev
+npm run db:seed
+```
+
+### 3. Run the dev server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Admin access
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **URL**: [http://localhost:3000/admin](http://localhost:3000/admin)
+- **Login**: admin@shiftnativetech.com / admin123
 
-## Learn More
+Change the default password in production.
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `/` - Homepage with hero, service cards, CTA
+- `/blog` - Playbook hub with tag filtering
+- `/blog/[slug]` - Article pages (MDX)
+- `/work-with-us` - Lead capture form
+- `/admin` - Admin dashboard (auth required)
+  - Dashboard, Posts, Users, Analytics, SEO, Settings
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Adding Blog Posts
 
-## Deploy on Vercel
+Create MDX files in `content/blog/` with frontmatter:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```mdx
+---
+title: "Your Post Title"
+excerpt: "Short description"
+date: "2025-02-27"
+tags: ["AI", "Business"]
+slug: "your-post-slug"
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Your content here...
+```
+
+## Environment Variables
+
+- `DATABASE_URL` - SQLite: `file:./dev.db`
+- `NEXTAUTH_SECRET` - Random string for session encryption
+- `NEXTAUTH_URL` - Your app URL (e.g. http://localhost:3000)
