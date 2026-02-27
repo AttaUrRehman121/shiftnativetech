@@ -47,7 +47,7 @@ export default function BlogHub({ posts, allTags }: BlogHubProps) {
             <Link href={`/blog/${post.slug}`} className="group">
               <Card className="h-full overflow-hidden border shadow-sm hover:shadow-md transition-all duration-300">
                 <div className="aspect-[4/3] relative bg-muted overflow-hidden">
-                  {post.featuredImage ? (
+                  {post.featuredImage && (post.featuredImage.startsWith("/") || post.featuredImage.startsWith("http://") || post.featuredImage.startsWith("https://")) ? (
                     <Image
                       src={post.featuredImage}
                       alt={post.title}
